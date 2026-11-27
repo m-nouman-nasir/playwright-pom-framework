@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
 
+// Chromium-only launch flag (hides the automation flag). WebKit and Firefox do not accept it.
+const chromiumLaunch = { args: ['--disable-blink-features=AutomationControlled'] };
+
 export default defineConfig({
   testDir: './tests',
   timeout: 60000, // 60s per test: the public demo site can be slow
@@ -19,21 +22,18 @@ export default defineConfig({
     baseURL: 'https://automationexercise.com',
     trace: 'on-first-retry',
     testIdAttribute: 'data-qa',
-    launchOptions: {
-        args: ['--disable-blink-features=AutomationControlled'],
-    },
   },
 
   projects: [
     {
         name: 'setup',
-        use: { ...devices['Desktop Chrome'] },
+        use: { ...devices['Desktop Chrome'], launchOptions: chromiumLaunch },
         testMatch: /.*\.setup\.ts/,
     },
 
     {
         name: 'no-auth',
-        use: { ...devices['Desktop Chrome'] },
+        use: { ...devices['Desktop Chrome'], launchOptions: chromiumLaunch },
         testMatch: /(login|signup)\.spec\.ts/,
     },
 
@@ -42,6 +42,7 @@ export default defineConfig({
         use: {
             ...devices['Desktop Chrome'],
             channel: 'chrome',
+            launchOptions: chromiumLaunch,
             storageState: 'playwright/.auth/user.json',
         },
         dependencies: ['setup'],
