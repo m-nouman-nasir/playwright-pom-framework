@@ -14,7 +14,7 @@ export class LoginPage {
     }
 
     async goto() {
-        await this.page.goto('/login');
+        await this.page.goto('/login', { waitUntil: 'domcontentloaded' });
     }
 
     async login(email: string, password: string) {

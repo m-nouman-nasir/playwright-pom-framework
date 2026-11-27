@@ -16,7 +16,7 @@ End-to-end UI test automation for the [Automation Exercise](https://automationex
 - **Test data generation:** every signup run creates a unique user with a timestamp-based email
 - **Environment-based credentials:** `TEST_USER_EMAIL` and `TEST_USER_PASSWORD` override the demo account
 - **CI ready:** GitHub Actions runs the suite on every push and pull request and uploads the HTML report
-- **Reliability settings:** retries, trace on first retry and a 60-second timeout for the public demo site
+- **Stable on a public site:** a custom fixture blocks third-party ad requests, pages wait for `domcontentloaded`, and CI retries flaky runs with traces on the first retry
 
 ## 🧪 Test scenarios
 
@@ -36,6 +36,7 @@ playwright-pom-framework/
 ├── tests/
 │   ├── auth/auth.setup.ts              # logs in once and saves storage state
 │   ├── data/users.ts                   # test data and unique-user generator
+│   ├── fixtures.ts                     # custom test fixture that blocks ad requests
 │   ├── pages/
 │   │   ├── LoginPage.ts
 │   │   └── SignupPage.ts

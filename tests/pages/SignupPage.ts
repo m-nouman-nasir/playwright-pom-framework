@@ -40,7 +40,7 @@ export class SignupPage {
     }
 
     async goto() {
-        await this.page.goto('/login');
+        await this.page.goto('/login', { waitUntil: 'domcontentloaded' });
     }
 
     async initiateSignup(name: string, email: string) {
