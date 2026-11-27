@@ -13,7 +13,7 @@ export interface UserData {
     mobileNumber: string;
 }
 
-// Existing demo account used by the login and auth-setup tests.
+// Existing demo account used by the login test.
 // Override with TEST_USER_EMAIL / TEST_USER_PASSWORD environment variables.
 export const existingUser = {
     email: process.env.TEST_USER_EMAIL ?? 'testuser1788638328702@example.com',

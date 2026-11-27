@@ -20,6 +20,9 @@ export class SignupPage {
     readonly mobileNumberInput: Locator;
     readonly createAccountButton: Locator;
 
+    // Step 3: "Account Created!" page
+    readonly continueButton: Locator;
+
     constructor(page: Page) {
         this.page = page;
 
@@ -37,6 +40,8 @@ export class SignupPage {
         this.zipcodeInput = page.getByTestId('zipcode');
         this.mobileNumberInput = page.getByTestId('mobile_number');
         this.createAccountButton = page.getByTestId('create-account');
+
+        this.continueButton = page.getByTestId('continue-button');
     }
 
     async goto() {
@@ -70,5 +75,9 @@ export class SignupPage {
         await this.zipcodeInput.fill(details.zipcode);
         await this.mobileNumberInput.fill(details.mobileNumber);
         await this.createAccountButton.click();
+    }
+
+    async continueAfterAccountCreated() {
+        await this.continueButton.click();
     }
 }
