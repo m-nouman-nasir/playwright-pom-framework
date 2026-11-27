@@ -25,7 +25,11 @@ export default defineConfig({
   },
 
   projects: [
-    { name: 'setup', testMatch: /.*\.setup\.ts/ },
+    {
+        name: 'setup',
+        use: { ...devices['Desktop Chrome'] },
+        testMatch: /.*\.setup\.ts/,
+    },
 
     {
         name: 'no-auth',
