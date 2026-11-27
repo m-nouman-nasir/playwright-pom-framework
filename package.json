@@ -1,0 +1,24 @@
+{
+  "name": "playwright-pom-framework",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:chromium": "playwright test --project=setup --project=no-auth --project=chromium",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "e2e",
+    "test-automation",
+    "page-object-model"
+  ],
+  "author": "Muhammad Nouman Nasir",
+  "license": "ISC",
+  "description": "End-to-end UI test automation framework with Playwright, TypeScript and the Page Object Model",
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.4.1"
+  }
+}
