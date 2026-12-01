@@ -84,4 +84,4 @@ $env:TEST_USER_EMAIL="you@example.com"; $env:TEST_USER_PASSWORD="secret"; npm te
 ## 👤 Author
 
 **Muhammad Nouman Nasir** — Senior QA Engineer · QA Automation · SDET
-[LinkedIn](https://www.linkedin.com/in/muhammad-nouman-nasir) · [GitHub](https://github.com/noumannasir63)
+[LinkedIn](https://www.linkedin.com/in/muhammad-nouman-nasir) · [GitHub](https://github.com/noumannasir63) · [Portfolio](https://m-nouman-nasir.github.io)
